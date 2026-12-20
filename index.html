@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shambu Krishna </title>
+<meta name="description" content="Portfolio of Shambu Krishna, AI & ML Engineer. Explore projects and ask the resume chatbot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#101826;--page:#0a0f1a;--fg:#d7e3f4;--ac:#7ee0a1;--hi:#ffc86b;--mut:#6f819f;--panel:#16213a;--bd:#26334a}
+[data-theme=matrix]{--bg:#07110a;--page:#030905;--fg:#b9f5c6;--ac:#4dff88;--hi:#e6ff7a;--mut:#4f7a5c;--panel:#0d1c12;--bd:#173a24}
+[data-theme=amber]{--bg:#150f05;--page:#0b0702;--fg:#ffe2b0;--ac:#ffb44d;--hi:#ff7a45;--mut:#8f7040;--panel:#221808;--bd:#3d2c10}
+[data-theme=ice]{--bg:#0b1624;--page:#050b14;--fg:#dff3ff;--ac:#7fd4ff;--hi:#b9a6ff;--mut:#5f87a3;--panel:#102338;--bd:#1d3a57}
+*,*:before,*:after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--fg);font:15px/1.6 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);transition:background .4s}
+.win{width:min(900px,100%);height:min(100%,780px);background:var(--bg);border:1px solid var(--bd);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);transition:background .4s}
+.tb{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--bd);color:var(--mut);font-size:13px}
+.tb i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{margin:0 auto;padding-right:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#out{flex:1;overflow-y:auto;padding:16px 18px 6px;white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.ln{animation:in .25s both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.big{font-size:clamp(30px,7vw,52px);font-weight:600;line-height:1.1;color:var(--ac);text-shadow:0 0 18px color-mix(in srgb,var(--ac) 45%,transparent);margin:6px 0 2px}
+.ac{color:var(--ac)}.hi{color:var(--hi)}.mut{color:var(--mut)}
+a{color:var(--hi);text-underline-offset:3px}a:hover{color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center;border-top:1px solid var(--bd);padding:10px 18px}
+.row b{color:var(--ac);font-weight:600;white-space:nowrap}
+.row input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:inherit;font-size:16px;caret-color:var(--ac)}
+.row input:focus{outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 18px 14px}
+.chips button,.sq{font:13px 'IBM Plex Mono',monospace;background:var(--panel);color:var(--hi);border:1px solid var(--bd);border-radius:6px;padding:6px 11px;cursor:pointer;transition:.2s;margin:2px 4px 2px 0;text-align:left}
+.chips button:hover,.sq:hover{border-color:var(--ac);color:var(--ac)}
+.chat .row b{color:var(--hi)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fab{position:fixed;right:0;top:50%;translate:0 -50%;writing-mode:vertical-rl;padding:18px 10px;background:var(--ac);color:var(--bg);border:0;border-radius:10px 0 0 10px;font:600 14px 'IBM Plex Mono',monospace;cursor:pointer;z-index:40;box-shadow:-4px 4px 22px rgba(0,0,0,.45);animation:nudge 4s ease-in-out infinite}
+@keyframes nudge{0%,88%,100%{translate:0 -50%}94%{translate:-7px -50%}}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-left:1px solid var(--bd);display:flex;flex-direction:column;translate:100% 0;visibility:hidden;transition:translate .35s cubic-bezier(.2,.8,.2,1),visibility .35s;z-index:50;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.panel.open{translate:0 0;visibility:visible}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--panel);border-bottom:1px solid var(--bd)}
+.ph b{color:var(--ac)}
+.ph button{background:none;border:1px solid var(--bd);color:var(--fg);border-radius:6px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.topics{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.topics button{flex:none;font:13px 'IBM Plex Mono',monospace;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:99px;padding:6px 13px;cursor:pointer;transition:.2s}
+.topics button:hover{border-color:var(--ac)}
+.topics button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.m{max-width:90%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word;animation:in .25s both}
+.m.bot{background:var(--panel);border:1px solid var(--bd);align-self:flex-start;border-bottom-left-radius:3px}
+.m.me{background:var(--ac);color:var(--bg);align-self:flex-end;border-bottom-right-radius:3px}
+.m h4{margin:0 0 2px;color:var(--ac);font-size:13px}
+.m small{display:block;color:var(--mut);margin-top:6px}
+.pf{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid var(--bd)}
+.pf input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--bd);border-radius:8px;color:var(--fg);font:inherit;font-size:16px;padding:9px 12px}
+.pf button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:0 16px;font:600 14px 'IBM Plex Mono',monospace;cursor:pointer}
+@media (max-width:520px){.row b{display:none}.row:before{content:"$";color:var(--ac)}.chat .row:before{content:"?";color:var(--hi)}}
+@media (prefers-reduced-motion:reduce){.ln,.m,.fab{animation:none}.panel{transition:none}}
+</style>
+</head>
+<body>
+<main class="win" id="win">
+<div class="tb"><i></i><i></i><i></i><span id="ttl">visitor@portfolio: ~</span></div>
+<div id="out" role="log" aria-live="polite"></div>
+<label class="row"><b id="ps">visitor@Welcome:~$</b><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></label>
+<div class="chips" id="chips"></div>
+</main>
+<button class="fab" id="fab" aria-expanded="false" aria-controls="panel">Ask my resume</button>
+<aside class="panel" id="panel" aria-label="Resume chatbot">
+<div class="ph"><b>Resume chatbot</b><button id="pclose" aria-label="Close chatbot">✕</button></div>
+<div class="topics" id="topics"></div>
+<div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+<form class="pf" id="pf"><input id="pin" autocomplete="off" placeholder="Ask a question…" aria-label="Ask a question about the resume"><button>Send</button></form>
+</aside>
+
+<script>
+/* ============ 1. YOUR DETAILS (edit here) ============ */
+const ME = {
+  name: "Shambu Krishna",
+  role:"Fresher",
+  location: "Padmanabhapuram, Tamil Nadu, India",
+  bio: "I build AI applications with LLMs, RAG and machine learning, from chatbots with live web search to phishing-detection systems.",
+  objective: "Seeking a challenging career with a progressive organization that can benefit from my technical skills and abilities in the field of information technology.",
+  email: "shambukrishna.work@gmail.com",
+  resumeFile: "Shambu_Krishna_Resume.pdf",
+  askEndpoint: "", // optional: "/.netlify/functions/ask" to answer with a real LLM (see ask.js)
+  links: [
+    { label: "GitHub",   url: "https://github.com/shambu-tobi07" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/shambu-krishna-987755447" }
+  ],
+  skills: {
+    "Programming":   ["Python", "SQL", "JavaScript"],
+    "GenAI & LLMs":  ["LLMs", "Conversational AI", "RAG", "LangChain", "Conversational Memory", "Model Context Protocol (MCP)"],
+    "ML & DL":       ["Machine Learning", "Deep Learning", "PyTorch", "Scikit-learn", "TF-IDF", "Logistic Regression", "Model Training", "Model Evaluation"],
+    "Data":          ["Pandas", "NumPy", "Data Preprocessing", "Feature Engineering", "Microsoft Excel"],
+    "AI Dev":        ["Model Deployment", "REST API Integration", "Groq API", "Tavily API", "VirusTotal API", "Whisper", "Gradio", "Streamlit"],
+    "Tools":         ["Git", "GitHub", "Linux/Ubuntu (basic)"]
+  },
+  projects: [
+    { name: "AI Chatbot with Web Search and Voice Input", tech: "Python, Groq, Tavily, Whisper, Gradio", url: "",
+      desc: "Python chatbot with conversational memory, voice input and real-time web search.",
+      points: ["Integrated the Groq LLM API for fast, context-aware answers across multi-turn conversations.",
+               "Added real-time web search with the Tavily API so answers use current information.",
+               "Implemented voice input with Whisper speech-to-text and an interactive Gradio interface."] },
+    { name: "SmartShield AI – Hybrid Phishing URL Detection", tech: "Python, Scikit-learn, TF-IDF, Logistic Regression, Streamlit, Groq API, VirusTotal API", url: "https://github.com/shambu-tobi07/SmartShield_AI",
+      desc: "Machine-learning web app that detects phishing and malicious URLs with a hybrid AI security design.",
+      points: ["Trained a character-level TF-IDF and Logistic Regression model on the PhiUSIIL Phishing URL dataset (UCI).",
+               "Designed a multi-agent pipeline: URL investigator, VirusTotal threat-intelligence lookup, risk engine (Low / Medium / High) and a Groq-powered AI security analyst.",
+               "Delivered an interactive Streamlit dashboard for real-time URL analysis."] }
+  ],
+  experience: [
+    { role: "AI & Data Science Engineering Intern", org: "CapeStart – The Foundry", period: "Aug 13, 2026 – Oct 28, 2026 (43 days)",
+      points: ["Completed a 43-day internship in Artificial Intelligence and Data Science Engineering.",
+               "Built foundational knowledge of AI and Data Science through structured training.",
+               "Passed the final assessment with a score of 70%."] }
+  ],
+  education: [
+    { degree: "B.Sc. in Information Technology", school: "Noorul Islam College of Arts and Science, Kumarakovil", period: "2023 – 2026", note: "Graduated May 2026" },
+    { degree: "Higher Secondary Education (HSE)", school: "Govt. Higher Secondary School, Kalkulam", period: "2021 – 2023", note: "Passed May 2023" }
+  ],
+  certs: ["Infosys Springboard: Python, SQL", "Anthropic Academy: Model Context Protocol (MCP)", "Certificates can be verified on LinkedIn"],
+  soft: ["Problem-Solving", "Analytical Thinking", "Team Collaboration", "Communication", "Continuous Learning", "Flexibility"]
+};
+
+/* ============ 2. RESUME KNOWLEDGE BASE FOR THE RAG CHATBOT ============ */
+const KB = [
+  { t: "About", k: "who name introduce summary objective goal career role engineer ai ml", x: `${ME.name}\nCareer objective: ${ME.objective}` },
+  { t: "Contact", k: "email mail reach hire linkedin github location where live based address contact", x: `Email: ${ME.email}. Location: ${ME.location}. GitHub: github.com/shambu-tobi07. LinkedIn: linkedin.com/in/shambu-krishna-987755447.` },
+  ...Object.entries(ME.skills).map(([k, v]) => ({ t: "Skills: " + k, k: "skill technology tools know stack expertise good at language framework library", x: `${k}: ${v.join(", ")}.` })),
+  ...ME.projects.map(p => ({ t: "Project: " + p.name, k: "project built made develop application app work portfolio", x: `${p.name}. ${p.desc} Tech: ${p.tech}. ${p.points.join(" ")}` })),
+  ...ME.experience.map(e => ({ t: "Experience", k: "experience job work intern internship company employer professional worked", x: `${e.role} at ${e.org}, ${e.period}. ${e.points.join(" ")}` })),
+  ...ME.education.map(e => ({ t: "Education", k: "education study studied college school university degree graduate graduated qualification bachelor", x: `${e.degree}, ${e.school}, ${e.period}. ${e.note}.` })),
+  { t: "Certifications", k: "certification certificate course learned training licence", x: `Certifications: ${ME.certs.join("; ")}.` },
+  { t: "Soft skills", k: "soft strength personality quality teamwork attitude", x: `Soft skills: ${ME.soft.join(", ")}.` }
+];
+const STOP = new Set("a an the is are was were of in on at to for and or with by do does did what which who how about me my his he she it this that tell can you your i has have had there any".split(" "));
+const stem = w => (w.length > 3 ? w.replace(/(ing|ed|es|s)$/, "") : w);
+const tok = s => (s.toLowerCase().match(/[a-z0-9+#.]+/g) || []).map(w => w.replace(/\.+$/, "")).filter(w => w && !STOP.has(w)).map(stem);
+const docs = KB.map(d => tok(d.t + " " + d.k + " " + d.x));
+const avg = docs.reduce((a, d) => a + d.length, 0) / docs.length;
+const df = {}; docs.forEach(d => new Set(d).forEach(w => df[w] = (df[w] || 0) + 1));
+function search(q, n) { // BM25 retrieval
+  const qt = tok(q);
+  return docs.map((d, i) => {
+    let s = 0;
+    qt.forEach(w => { const f = d.filter(x => x === w).length; if (!f) return;
+      const idf = Math.log(1 + (docs.length - (df[w] || 0) + .5) / ((df[w] || 0) + .5));
+      s += idf * f * 2.5 / (f + 1.5 * (.25 + .75 * d.length / avg)); });
+    return [i, s];
+  }).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
+/* ============ 3. TERMINAL ENGINE ============ */
+const $ = s => document.querySelector(s);
+const out = $("#out"), inp = $("#in");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let queue = Promise.resolve(), chat = false;
+function say(html = "") {
+  queue = queue.then(() => new Promise(done => {
+    const d = document.createElement("div"); d.className = "ln"; d.innerHTML = html || "&nbsp;";
+    out.appendChild(d); out.scrollTop = out.scrollHeight; setTimeout(done, reduce ? 0 : 40);
+  }));
+}
+const themes = ["ink", "matrix", "amber", "ice"];
+function setTheme(t) { document.documentElement.dataset.theme = t === "ink" ? "" : t; try { localStorage.setItem("theme", t); } catch (e) {} }
+const bullets = a => a.forEach(p => say("  • " + esc(p)));
+
+async function getAnswer(q) {
+  if (/^(hi|hello|hey|hola)\b/i.test(q)) return { text: "Hello! Ask me anything about Shambu’s resume." };
+  const hits = search(q, 4);
+  if (!hits.length) return { text: "I couldn’t find that in the resume. Try asking about skills, projects, education, experience or contact details." };
+  const src = "Sources: " + [...new Set(hits.map(h => KB[h[0]].t.split(":")[0]))].join(", ");
+  if (ME.askEndpoint) {
+    try {
+      const r = await fetch(ME.askEndpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, context: hits.map(h => KB[h[0]].x).join("\n") }) });
+      const d = await r.json();
+      if (d.answer) return { text: d.answer, src };
+    } catch (e) {}
+  }
+  const top = hits[0][1];
+  return { parts: hits.filter(h => h[1] >= top * .55).slice(0, 3).map(h => KB[h[0]]), src };
+}
+async function ask(q) {
+  if (ME.askEndpoint) say('<span class="mut">thinking…</span>');
+  const a = await getAnswer(q);
+  if (a.text) say(esc(a.text));
+  if (a.parts) a.parts.forEach(p => say(`<span class="ac">${esc(p.t)}</span>\n${esc(p.x)}`));
+  if (a.src) say(`<span class="mut">${esc(a.src)}</span>`);
+}
+function setChat(on) {
+  chat = on; document.body.classList.toggle("chat", on);
+  $("#ps").textContent = on ? "ask resume>" : "visitor@shambu:~$";
+  inp.placeholder = on ? "Ask a question…" : "";
+}
+const sugg = ["What projects has he built?", "Does he know RAG?", "Where did he study?", "What was his internship?"];
+
+const cmds = {
+  help() {
+    say("Available commands:");
+    [["about", "who I am"], ["projects", "things I’ve built"], ["open <n>", "details of project n"], ["skills", "what I work with"],
+     ["experience", "internship"], ["education", "studies"], ["certs", "certifications"], ["chat", "open the resume chatbot on the right"],
+     ["contact", "how to reach me"], ["links", "GitHub, LinkedIn"], ["resume", "download my resume (PDF)"],
+     ["theme <name>", "ink, matrix, amber, ice"], ["clear", "clean the screen"]]
+      .forEach(([c, d]) => say(`  <span class="hi">${esc(c).padEnd(16, " ")}</span><span class="mut">${esc(d)}</span>`));
+    say('<span class="mut">Tip: Tab autocompletes, ↑ repeats earlier commands.</span>');
+  },
+  about() { say(`<span class="ac">${esc(ME.name)}</span>`); say(""); say(esc(ME.objective)); },
+  projects() {
+    ME.projects.forEach((p, i) => say(`<span class="hi">[${i + 1}]</span> <span class="ac">${esc(p.name)}</span>\n    ${esc(p.desc)}`));
+    say('<span class="mut">Type "open 1" for details.</span>');
+  },
+  open(a) {
+    const p = ME.projects[parseInt(a, 10) - 1];
+    if (!p) return say(`Pick 1 to ${ME.projects.length}, for example <span class="hi">open 1</span>`);
+    say(`<span class="ac">${esc(p.name)}</span>`); say(esc(p.desc)); bullets(p.points);
+    say(`<span class="mut">Built with</span> ${esc(p.tech)}`);
+    if (p.url) say(link(p.url, "View on GitHub"));
+  },
+  skills() { Object.entries(ME.skills).forEach(([k, v]) => say(`<span class="hi">${esc(k.padEnd(14, " "))}</span>${v.map(esc).join(", ")}`)); },
+  experience() { ME.experience.forEach(e => { say(`<span class="ac">${esc(e.role)}</span>`); say(`${esc(e.org)} <span class="mut">| ${esc(e.period)}</span>`); bullets(e.points); }); },
+  education() { ME.education.forEach(e => { say(`<span class="ac">${esc(e.degree)}</span>`); say(`${esc(e.school)} <span class="mut">| ${esc(e.period)} | ${esc(e.note)}</span>`); say(""); }); },
+  certs() { ME.certs.forEach(c => say("  • " + esc(c))); },
+  contact() { say(`Email: <a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>`); cmds.links(); },
+  links() { ME.links.forEach(l => say(link(l.url, l.label))); },
+  resume() { say(link(ME.resumeFile, "Download resume (PDF)")); },
+  chat() { openPanel(true); },
+  theme(a) { if (!themes.includes(a)) return say(`Try: <span class="hi">theme ${themes.join(" | ")}</span>`); setTheme(a); say(`Theme changed to <span class="ac">${a}</span>.`); },
+  clear() { out.innerHTML = ""; },
+  whoami() { say("a curious visitor. Welcome!"); },
+  sudo() { say("Nice try. Permission denied."); }
+};
+const names = Object.keys(cmds).filter(c => !["whoami", "sudo"].includes(c));
+
+let hist = [], hi = 0;
+function run(raw) {
+  const line = raw.trim(); if (!line) return;
+  hist.push(line); hi = hist.length;
+  if (chat) {
+    say(`<span class="hi">?</span> ${esc(line)}`);
+    if (/^(exit|quit)$/i.test(line)) { setChat(false); return say("Chatbot off. Type <span class='hi'>help</span> for commands."); }
+    return ask(line);
+  }
+  say(`<span class="ac">$</span> ${esc(line)}`);
+  const [c, ...rest] = line.toLowerCase().split(/\s+/);
+  if (c === "ask" && rest.length) return ask(rest.join(" "));
+  if (cmds[c]) cmds[c](rest.join(" ")); else say(`command not found: ${esc(c)}. Type <span class="hi">help</span>.`);
+}
+inp.addEventListener("keydown", e => {
+  if (e.key === "Enter") { run(inp.value); inp.value = ""; }
+  else if (e.key === "ArrowUp") { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
+  else if (e.key === "ArrowDown") { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ""); }
+  else if (e.key === "Tab" && !chat) { e.preventDefault(); const m = names.filter(n => n.startsWith(inp.value.toLowerCase())); if (m.length === 1) inp.value = m[0] + " "; }
+});
+$("#chips").innerHTML = ["help", "about", "projects", "skills", "experience", "education", "contact", "resume", "clear"].map(c => `<button>${c}</button>`).join("");
+$("#chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { if (chat && e.target.textContent !== "chat") setChat(false); run(e.target.textContent); inp.focus({ preventScroll: true }); } });
+out.addEventListener("click", e => { if (e.target.classList.contains("sq")) { if (!chat) setChat(true); run(e.target.textContent); } });
+$("#win").addEventListener("click", e => { if (!getSelection().toString() && !["BUTTON", "A"].includes(e.target.tagName)) inp.focus({ preventScroll: true }); });
+
+/* ===== side chat panel ===== */
+const panel = $("#panel"), msgs = $("#msgs"), pin = $("#pin"), fab = $("#fab");
+const topics = { About: /^About/, Projects: /^Project/, Skills: /^Skills/, Experience: /^Experience/, Education: /^Education/, Certificates: /^Cert/, Contact: /^Contact/ };
+function openPanel(o) {
+  panel.classList.toggle("open", o); fab.setAttribute("aria-expanded", o); fab.style.display = o ? "none" : "";
+  if (o) pin.focus({ preventScroll: true }); else fab.focus({ preventScroll: true });
+}
+function bub(cls, html) { const d = document.createElement("div"); d.className = "m " + cls; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+function botHtml(a) {
+  let s = a.text ? esc(a.text) : "";
+  if (a.parts) s += a.parts.map(p => `<h4>${esc(p.t)}</h4>${esc(p.x)}`).join("\n\n");
+  return s + (a.src ? `<small>${esc(a.src)}</small>` : "");
+}
+async function panelAsk(q) {
+  bub("me", esc(q)); const t = bub("bot", '<span class="mut">…</span>');
+  t.innerHTML = botHtml(await getAnswer(q)); msgs.scrollTop = msgs.scrollHeight;
+  document.querySelectorAll("#topics button").forEach(b => b.classList.remove("on"));
+}
+$("#topics").innerHTML = Object.keys(topics).map(k => `<button>${k}</button>`).join("");
+$("#topics").addEventListener("click", e => {
+  const k = e.target.textContent; if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#topics button").forEach(b => b.classList.toggle("on", b === e.target));
+  bub("me", esc(k)); bub("bot", botHtml({ parts: KB.filter(d => topics[k].test(d.t)), src: "Source: resume" }));
+});
+msgs.addEventListener("click", e => { if (e.target.classList.contains("sq")) panelAsk(e.target.textContent); });
+$("#pf").addEventListener("submit", e => { e.preventDefault(); const q = pin.value.trim(); if (q) { pin.value = ""; panelAsk(q); } });
+fab.onclick = () => openPanel(true);
+$("#pclose").onclick = () => openPanel(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) openPanel(false); });
+bub("bot", "Hi! I’m the resume bot. Pick a topic above, or ask me a question.\n" + sugg.map(s => `<button class="sq">${esc(s)}</button>`).join(" "));
+
+try { const t = localStorage.getItem("theme"); if (t && themes.includes(t)) setTheme(t); } catch (e) {}
+$("#ttl").textContent = "visitor@shambu-krishna: ~";
+say('<span class="mut">Starting portfolio…</span>');
+say('<span class="mut">Loading projects and resume… </span><span class="ac">done</span>');
+say(`<div class="big">${esc(ME.name)}</div>`);
+say(esc(ME.role));
+say("");
+say('Type <span class="hi">help</span>, or tap <span class="hi">Ask my resume</span> on the right side to chat.');
+</script>
+</body>
+</html>
